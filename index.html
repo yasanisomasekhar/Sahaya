@@ -1,0 +1,483 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAHAYA | Every Person Matters</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  background: #f2f6fa;
+  color: #263445;
+  line-height: 1.6;
+}
+header {
+  background: #123d63;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.logo span { color: #ffcc66; }
+select, input, button {
+  padding: 11px;
+  border-radius: 7px;
+  border: 1px solid #ccd5df;
+  font-size: 15px;
+}
+header select {
+  background: white;
+  color: #123d63;
+}
+nav {
+  background: #0c2e4c;
+  padding: 12px 4%;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+nav button {
+  background: transparent;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+nav button:hover { background: #24577e; }
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px;
+}
+section.page { display: none; }
+section.page.active { display: block; }
+.hero {
+  background: linear-gradient(120deg, #123d63, #2477a8);
+  color: white;
+  padding: 42px 24px;
+  border-radius: 14px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.hero h1 { font-size: 34px; margin-bottom: 10px; }
+.hero p { font-size: 17px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+  margin: 20px 0;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+}
+.card h3 { color: #123d63; margin-bottom: 8px; }
+.card p { margin-bottom: 12px; }
+.btn {
+  background: #1673a5;
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  margin: 5px 0;
+}
+.btn:hover { background: #0c527b; }
+.secondary { background: #536779; }
+.warning {
+  background: #fff3d5;
+  border-left: 5px solid #e2a52c;
+  padding: 15px;
+  margin: 18px 0;
+  border-radius: 7px;
+}
+.success {
+  background: #e2f5e9;
+  padding: 13px;
+  border-radius: 7px;
+  margin-top: 12px;
+}
+form {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+  max-width: 650px;
+}
+form label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 5px;
+}
+form input, form select {
+  width: 100%;
+}
+h2 {
+  color: #123d63;
+  margin: 10px 0 15px;
+}
+.case {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  margin: 12px 0;
+  border-left: 4px solid #1673a5;
+}
+footer {
+  background: #123d63;
+  color: white;
+  text-align: center;
+  padding: 22px;
+  margin-top: 30px;
+}
+small { color: inherit; }
+@media(max-width:600px) {
+  .hero h1 { font-size: 27px; }
+  nav { justify-content: center; }
+  main { padding: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SAHAYA<span>.</span></div>
+  <select id="language" aria-label="Choose language">
+    <option value="en">English</option>
+    <option value="te">తెలుగు</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+</header>
+
+<nav>
+  <button onclick="showPage('home')" data-en="Home" data-te="హోమ్" data-hi="होम">Home</button>
+  <button onclick="showPage('missing')" data-en="Missing Report" data-te="తప్పిపోయిన వ్యక్తి" data-hi="लापता रिपोर्ट">Missing Report</button>
+  <button onclick="showPage('found')" data-en="Found Report" data-te="కనుగొన్న వ్యక్తి" data-hi="मिले हुए व्यक्ति">Found Report</button>
+  <button onclick="showPage('search')" data-en="Search" data-te="వెతకండి" data-hi="खोजें">Search</button>
+  <button onclick="showPage('matching')" data-en="AI Matching" data-te="AI మ్యాచింగ్" data-hi="AI मिलान">AI Matching</button>
+  <button onclick="showPage('tracking')" data-en="Track Case" data-te="కేస్ స్థితి" data-hi="केस स्थिति">Track Case</button>
+  <button onclick="showPage('safety')" data-en="Safety" data-te="భద్రత" data-hi="सुरक्षा">Safety</button>
+  <button onclick="showPage('admin')" data-en="Admin Demo" data-te="అడ్మిన్ డెమో" data-hi="एडमिन डेमो">Admin Demo</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <h1 data-en="Every Person Matters" data-te="ప్రతి వ్యక్తి ముఖ్యం" data-hi="हर व्यक्ति महत्वपूर्ण है">Every Person Matters</h1>
+    <p data-en="A helping platform for missing and found persons." data-te="తప్పిపోయిన మరియు కనుగొన్న వ్యక్తుల కోసం సహాయక వేదిక." data-hi="लापता और मिले हुए व्यक्तियों के लिए सहायता मंच।">A helping platform for missing and found persons.</p>
+    <p style="margin-top:15px">SAHAYA – India Demo Project</p>
+  </div>
+
+  <div class="warning">
+    <strong data-en="Important Notice" data-te="ముఖ్యమైన గమనిక" data-hi="महत्वपूर्ण सूचना">Important Notice</strong>
+    <p data-en="This is a demonstration website. It does not send reports to police or save real information. For a real missing-person case, contact the police immediately." data-te="ఇది కేవలం డెమో వెబ్‌సైట్. ఇది పోలీసులకు రిపోర్టులు పంపదు లేదా నిజమైన వివరాలను సేవ్ చేయదు. నిజమైన మిస్సింగ్ కేసు ఉంటే వెంటనే పోలీసులను సంప్రదించండి." data-hi="यह केवल डेमो वेबसाइट है। यह पुलिस को रिपोर्ट नहीं भेजती और वास्तविक जानकारी सेव नहीं करती। वास्तविक मामले में तुरंत पुलिस से संपर्क करें।">
+      This is a demonstration website. It does not send reports to police or save real information. For a real missing-person case, contact the police immediately.
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3 data-en="🔎 Report Missing Person" data-te="🔎 తప్పిపోయిన వ్యక్తి రిపోర్ట్" data-hi="🔎 लापता व्यक्ति की रिपोर्ट">🔎 Report Missing Person</h3>
+      <p data-en="Demo form for a missing-person report." data-te="తప్పిపోయిన వ్యక్తి రిపోర్ట్ కోసం డెమో ఫారం." data-hi="लापता व्यक्ति की रिपोर्ट के लिए डेमो फॉर्म।">Demo form for a missing-person report.</p>
+      <button class="btn" onclick="showPage('missing')" data-en="Open" data-te="ఓపెన్" data-hi="खोलें">Open</button>
+    </div>
+    <div class="card">
+      <h3 data-en="🤝 Report Found Person" data-te="🤝 కనుగొన్న వ్యక్తి రిపోర్ట్" data-hi="🤝 मिले हुए व्यक्ति की रिपोर्ट">🤝 Report Found Person</h3>
+      <p data-en="Demo form for a found-person report." data-te="కనుగొన్న వ్యక్తి రిపోర్ట్ కోసం డెమో ఫారం." data-hi="मिले हुए व्यक्ति की रिपोर्ट के लिए डेमो फॉर्म।">Demo form for a found-person report.</p>
+      <button class="btn" onclick="showPage('found')" data-en="Open" data-te="ఓపెన్" data-hi="खोलें">Open</button>
+    </div>
+    <div class="card">
+      <h3 data-en="🔍 Search Reports" data-te="🔍 రిపోర్టులు వెతకండి" data-hi="🔍 रिपोर्ट खोजें">🔍 Search Reports</h3>
+      <p data-en="View fictional demonstration cases." data-te="కల్పిత డెమో కేసులను చూడండి." data-hi="काल्पनिक डेमो मामले देखें।">View fictional demonstration cases.</p>
+      <button class="btn" onclick="showPage('search')" data-en="Search" data-te="వెతకండి" data-hi="खोजें">Search</button>
+    </div>
+    <div class="card">
+      <h3 data-en="🤖 AI Smart Matching" data-te="🤖 AI స్మార్ట్ మ్యాచింగ్" data-hi="🤖 AI स्मार्ट मिलान">🤖 AI Smart Matching</h3>
+      <p data-en="Explore a sample description-based matching demo." data-te="వివరణ ఆధారిత మ్యాచింగ్ డెమో చూడండి." data-hi="विवरण आधारित मिलान डेमो देखें।">Explore a sample description-based matching demo.</p>
+      <button class="btn" onclick="showPage('matching')" data-en="Try Demo" data-te="డెమో చూడండి" data-hi="डेमो देखें">Try Demo</button>
+    </div>
+  </div>
+</section>
+
+<!-- MISSING -->
+<section id="missing" class="page">
+  <h2 data-en="Report Missing Person – Demo" data-te="తప్పిపోయిన వ్యక్తి – డెమో రిపోర్ట్" data-hi="लापता व्यक्ति – डेमो रिपोर्ट">Report Missing Person – Demo</h2>
+  <div class="warning" data-en="Use fictional sample details only. Do not enter real names, phone numbers, addresses or upload photos." data-te="కల్పిత వివరాలు మాత్రమే వాడండి. నిజమైన పేర్లు, ఫోన్ నంబర్లు, చిరునామాలు ఇవ్వవద్దు." data-hi="केवल काल्पनिक जानकारी इस्तेमाल करें। वास्तविक नाम, फोन नंबर या पता न दें।">
+    Use fictional sample details only. Do not enter real names, phone numbers, addresses or upload photos.
+  </div>
+  <form onsubmit="demoSubmit(event)">
+    <label data-en="Approximate age group" data-te="సుమారు వయస్సు" data-hi="लगभग आयु">Approximate age group</label>
+    <select required>
+      <option value="">Select age group</option>
+      <option>0–12</option>
+      <option>13–17</option>
+      <option>18–30</option>
+      <option>31–50</option>
+      <option>Above 50</option>
+    </select>
+    <label data-en="Clothing colour" data-te="దుస్తుల రంగు" data-hi="कपड़ों का रंग">Clothing colour</label>
+    <select required>
+      <option value="">Select colour</option>
+      <option>Blue</option><option>Red</option>
+      <option>White</option><option>Green</option>
+      <option>Black</option><option>Other</option>
+    </select>
+    <label data-en="State (demo only)" data-te="రాష్ట్రం (డెమో మాత్రమే)" data-hi="राज्य (केवल डेमो)">State (demo only)</label>
+    <select required>
+      <option value="">Select state</option>
+      <option>Telangana</option><option>Andhra Pradesh</option>
+      <option>Maharashtra</option><option>Other</option>
+    </select>
+    <button class="btn" type="submit" data-en="Submit Demo" data-te="డెమో సబ్మిట్" data-hi="डेमो जमा करें">Submit Demo</button>
+    <div id="missingMessage"></div>
+  </form>
+</section>
+
+<!-- FOUND -->
+<section id="found" class="page">
+  <h2 data-en="Report Found Person – Demo" data-te="కనుగొన్న వ్యక్తి – డెమో రిపోర్ట్" data-hi="मिले हुए व्यक्ति – डेमो रिपोर्ट">Report Found Person – Demo</h2>
+  <div class="warning" data-en="Use fictional details only. Do not photograph, approach or publish identifying details of an unknown person. Contact police or appropriate authorities." data-te="కల్పిత వివరాలు మాత్రమే వాడండి. తెలియని వ్యక్తి ఫోటో లేదా గుర్తింపు వివరాలు ప్రచురించవద్దు. పోలీసులను లేదా సంబంధిత అధికారులను సంప్రదించండి." data-hi="केवल काल्पनिक जानकारी दें। किसी अनजान व्यक्ति की तस्वीर या पहचान की जानकारी प्रकाशित न करें। पुलिस या संबंधित अधिकारियों से संपर्क करें।">
+    Use fictional details only. Do not photograph, approach or publish identifying details of an unknown person. Contact police or appropriate authorities.
+  </div>
+  <form onsubmit="demoSubmit(event)">
+    <label data-en="Approximate age group" data-te="సుమారు వయస్సు" data-hi="लगभग आयु">Approximate age group</label>
+    <select required>
+      <option value="">Select age group</option>
+      <option>0–12</option><option>13–17</option>
+      <option>18–30</option><option>31–50</option>
+      <option>Above 50</option>
+    </select>
+    <label data-en="Clothing colour" data-te="దుస్తుల రంగు" data-hi="कपड़ों का रंग">Clothing colour</label>
+    <select required>
+      <option value="">Select colour</option>
+      <option>Blue</option><option>Red</option>
+      <option>White</option><option>Green</option>
+      <option>Black</option><option>Other</option>
+    </select>
+    <label data-en="State (demo only)" data-te="రాష్ట్రం (డెమో మాత్రమే)" data-hi="राज्य (केवल डेमो)">State (demo only)</label>
+    <select required>
+      <option value="">Select state</option>
+      <option>Telangana</option><option>Andhra Pradesh</option>
+      <option>Maharashtra</option><option>Other</option>
+    </select>
+    <button class="btn" type="submit" data-en="Submit Demo" data-te="డెమో సబ్మిట్" data-hi="डेमो जमा करें">Submit Demo</button>
+    <div id="foundMessage"></div>
+  </form>
+</section>
+
+<!-- SEARCH -->
+<section id="search" class="page">
+  <h2 data-en="Search Demo Cases" data-te="డెమో కేసులను వెతకండి" data-hi="डेमो मामले खोजें">Search Demo Cases</h2>
+  <input id="searchInput" type="text" placeholder="Enter demo case ID">
+  <button class="btn" onclick="searchDemo()" data-en="Search" data-te="వెతకండి" data-hi="खोजें">Search</button>
+  <div id="searchResults"></div>
+  <div class="case">
+    <strong>DEMO-001</strong>
+    <p>Age group: 18–30 | Clothing: Blue | State: Telangana</p>
+    <small>Fictional sample record</small>
+  </div>
+  <div class="case">
+    <strong>DEMO-002</strong>
+    <p>Age group: 13–17 | Clothing: Red | State: Andhra Pradesh</p>
+    <small>Fictional sample record</small>
+  </div>
+</section>
+
+<!-- AI MATCHING -->
+<section id="matching" class="page">
+  <h2 data-en="AI Smart Matching – Demo" data-te="AI స్మార్ట్ మ్యాచింగ్ – డెమో" data-hi="AI स्मार्ट मिलान – डेमो">AI Smart Matching – Demo</h2>
+  <p data-en="This sample compares broad age groups and clothing colours. It does not identify anyone." data-te="ఈ డెమో వయస్సు గ్రూప్ మరియు దుస్తుల రంగును మాత్రమే పోలుస్తుంది. ఇది ఎవరి గుర్తింపును నిర్ధారించదు." data-hi="यह डेमो आयु वर्ग और कपड़ों के रंग की तुलना करता है। यह किसी की पहचान नहीं करता।">This sample compares broad age groups and clothing colours. It does not identify anyone.</p>
+  <div class="warning">
+    <strong data-en="Human verification required" data-te="మనిషి ద్వారా ధృవీకరణ అవసరం" data-hi="मानव सत्यापन आवश्यक है">Human verification required</strong>
+    <p data-en="A possible match is only a suggestion. It must never trigger automatic identification or family notification." data-te="సాధ్యమైన మ్యాచ్ అనేది ఒక సూచన మాత్రమే. ఆటోమేటిక్ గుర్తింపు లేదా కుటుంబానికి నోటిఫికేషన్ పంపకూడదు." data-hi="संभावित मिलान केवल एक सुझाव है। इससे स्वतः पहचान या परिवार को सूचना नहीं भेजी जानी चाहिए।">A possible match is only a suggestion. It must never trigger automatic identification or family notification.</p>
+  </div>
+  <label>Sample missing record</label>
+  <select id="ageA">
+    <option>18–30</option><option>13–17</option>
+    <option>31–50</option><option>Above 50</option>
+  </select>
+  <select id="colourA">
+    <option>Blue</option><option>Red</option>
+    <option>White</option><option>Green</option>
+  </select>
+  <label>Sample found record</label>
+  <select id="ageB">
+    <option>18–30</option><option>13–17</option>
+    <option>31–50</option><option>Above 50</option>
+  </select>
+  <select id="colourB">
+    <option>Blue</option><option>Red</option>
+    <option>White</option><option>Green</option>
+  </select>
+  <br>
+  <button class="btn" onclick="matchDemo()" data-en="Compare Samples" data-te="పోల్చండి" data-hi="तुलना करें">Compare Samples</button>
+  <div id="matchResult"></div>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking" class="page">
+  <h2 data-en="Track Demo Case" data-te="డెమో కేస్ ట్రాక్ చేయండి" data-hi="डेमो केस ट्रैक करें">Track Demo Case</h2>
+  <p data-en="Enter a fictional demo ID." data-te="కల్పిత డెమో ID ఇవ్వండి." data-hi="काल्पनिक डेमो ID दर्ज करें।">Enter a fictional demo ID.</p>
+  <input id="trackInput" placeholder="Example: DEMO-001">
+  <button class="btn" onclick="trackCase()" data-en="Track" data-te="ట్రాక్ చేయండి" data-hi="ट्रैक करें">Track</button>
+  <div id="trackResult"></div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety" class="page">
+  <h2 data-en="Privacy & Safety" data-te="గోప్యత మరియు భద్రత" data-hi="गोपनीयता और सुरक्षा">Privacy & Safety</h2>
+  <div class="card">
+    <h3>1. Privacy</h3>
+    <p data-en="Do not publicly share phone numbers, home addresses, exact locations or identity documents." data-te="ఫోన్ నంబర్లు, ఇంటి చిరునామాలు, ఖచ్చితమైన ప్రదేశాలు లేదా గుర్తింపు పత్రాలను బహిరంగంగా పంచుకోవద్దు." data-hi="फोन नंबर, घर का पता, सटीक स्थान या पहचान दस्तावेज सार्वजनिक न करें।">Do not publicly share phone numbers, home addresses, exact locations or identity documents.</p>
+  </div>
+  <div class="card">
+    <h3>2. Children</h3>
+    <p data-en="Children's information needs special protection. Reports must be handled by authorized adults and appropriate authorities." data-te="పిల్లల వివరాలకు ప్రత్యేక రక్షణ అవసరం. రిపోర్టులను అధికారం ఉన్న పెద్దలు మరియు సంబంధిత అధికారులు మాత్రమే నిర్వహించాలి." data-hi="बच्चों की जानकारी को विशेष सुरक्षा चाहिए। रिपोर्ट अधिकृत वयस्कों और संबंधित अधिकारियों द्वारा संभाली जानी चाहिए।">Children's information needs special protection. Reports must be handled by authorized adults and appropriate authorities.</p>
+  </div>
+  <div class="card">
+    <h3>3. Verification</h3>
+    <p data-en="Every report and possible match needs careful human and official verification." data-te="ప్రతి రిపోర్ట్ మరియు సాధ్యమైన మ్యాచ్‌ను మనుషులు, సంబంధిత అధికారులు జాగ్రత్తగా ధృవీకరించాలి." data-hi="हर रिपोर्ट और संभावित मिलान का सावधानीपूर्वक मानव और आधिकारिक सत्यापन जरूरी है।">Every report and possible match needs careful human and official verification.</p>
+  </div>
+  <div class="card">
+    <h3>4. No Face Recognition</h3>
+    <p data-en="This project does not use public facial recognition or automatic identity matching." data-te="ఈ ప్రాజెక్ట్ పబ్లిక్ ఫేస్ రికగ్నిషన్ లేదా ఆటోమేటిక్ గుర్తింపును ఉపయోగించదు." data-hi="यह परियोजना सार्वजनिक चेहरे की पहचान या स्वचालित पहचान मिलान का उपयोग नहीं करती।">This project does not use public facial recognition or automatic identity matching.</p>
+  </div>
+  <div class="warning">
+    <strong data-en="Real emergencies" data-te="నిజమైన అత్యవసర పరిస్థితులు" data-hi="वास्तविक आपात स्थिति">Real emergencies</strong>
+    <p data-en="Contact local police immediately. This demo is not an official reporting channel." data-te="వెంటనే స్థానిక పోలీసులను సంప్రదించండి. ఈ డెమో అధికారిక రిపోర్టింగ్ మార్గం కాదు." data-hi="तुरंत स्थानीय पुलिस से संपर्क करें। यह डेमो आधिकारिक रिपोर्टिंग माध्यम नहीं है।">Contact local police immediately. This demo is not an official reporting channel.</p>
+    <p><a href="https://digitalpolice.gov.in/" target="_blank" rel="noopener">Digital Police – India</a></p>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+  <h2 data-en="Admin Dashboard – Demo" data-te="అడ్మిన్ డాష్‌బోర్డ్ – డెమో" data-hi="एडमिन डैशबोर्ड – डेमो">Admin Dashboard – Demo</h2>
+  <div class="warning" data-en="This is a visual sample only. There is no login, real admin access or database." data-te="ఇది కేవలం నమూనా మాత్రమే. లాగిన్, నిజమైన అడ్మిన్ యాక్సెస్ లేదా డేటాబేస్ లేవు." data-hi="यह केवल एक नमूना है। इसमें लॉगिन, वास्तविक एडमिन एक्सेस या डेटाबेस नहीं है।">This is a visual sample only. There is no login, real admin access or database.</div>
+  <div class="cards">
+    <div class="card"><h3>02</h3><p>Sample Reports</p></div>
+    <div class="card"><h3>01</h3><p>Sample Missing Case</p></div>
+    <div class="card"><h3>01</h3><p>Sample Found Case</p></div>
+    <div class="card"><h3>00</h3><p>Verified Matches</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>SAHAYA – Every Person Matters</h3>
+  <p>India-wide Missing & Found Persons Support – Demo</p>
+  <small>Prototype only | Not an official police service</small>
+</footer>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(function(page) {
+    page.classList.remove("active");
+  });
+  const selected = document.getElementById(pageId);
+  if (selected) selected.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function demoSubmit(event) {
+  event.preventDefault();
+  alert("Demo only: No information was saved or sent.");
+  event.target.reset();
+}
+
+function searchDemo() {
+  const value = document.getElementById("searchInput").value.trim().toUpperCase();
+  const output = document.getElementById("searchResults");
+
+  const samples = {
+    "DEMO-001": "Age 18–30 | Blue clothing | Telangana",
+    "DEMO-002": "Age 13–17 | Red clothing | Andhra Pradesh"
+  };
+
+  if (samples[value]) {
+    output.innerHTML = "<div class='success'><strong>" + value +
+      "</strong><p>" + samples[value] +
+      "</p><small>Fictional sample only.</small></div>";
+  } else {
+    output.innerHTML = "<p class='warning'>No matching demo ID found. Try DEMO-001 or DEMO-002.</p>";
+  }
+}
+
+function matchDemo() {
+  const ageA = document.getElementById("ageA").value;
+  const ageB = document.getElementById("ageB").value;
+  const colourA = document.getElementById("colourA").value;
+  const colourB = document.getElementById("colourB").value;
+
+  let score = 0;
+  if (ageA === ageB) score += 50;
+  if (colourA === colourB) score += 50;
+
+  document.getElementById("matchResult").innerHTML =
+    "<div class='success'><h3>Sample similarity: " + score +
+    "%</h3><p>This is a simple demo comparison, not an identity match.</p>" +
+    "<p>Human and official verification is required.</p></div>";
+}
+
+function trackCase() {
+  const id = document.getElementById("trackInput").value.trim().toUpperCase();
+  const output = document.getElementById("trackResult");
+
+  if (id === "DEMO-001" || id === "DEMO-002") {
+    output.innerHTML = "<div class='success'><strong>" + id +
+      "</strong><p>Status: Sample record – demonstration only.</p>" +
+      "<p>No real case status is available.</p></div>";
+  } else {
+    output.innerHTML = "<p class='warning'>Demo ID not found. Try DEMO-001 or DEMO-002.</p>";
+  }
+}
+
+const translations = {
+  en: {
+    placeholder: "Enter demo case ID"
+  },
+  te: {
+    placeholder: "డెమో కేస్ ID ఇవ్వండి"
+  },
+  hi: {
+    placeholder: "डेमो केस ID दर्ज करें"
+  }
+};
+
+function changeLanguage() {
+  const lang = document.getElementById("language").value;
+
+  document.querySelectorAll("[data-" + lang + "]").forEach(function(element) {
+    element.textContent = element.getAttribute("data-" + lang);
+  });
+
+  document.documentElement.lang = lang;
+
+  document.getElementById("searchInput").placeholder =
+    translations[lang].placeholder;
+}
+
+document.getElementById("language").addEventListener("change", changeLanguage);
+</script>
+
+</body>
+</html>
